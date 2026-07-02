@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/wolfgangski/Downloads/**)",
+      "Bash(sips -g pixelWidth -g pixelHeight IMG_6339.HEIC IMG_6341.HEIC)",
+      "Bash(npx vite *)",
+      "Bash(curl -s http://127.0.0.1:4040/api/tunnels)",
+      "Bash(curl -s -o /dev/null -w \"local vite http_code=%{http_code}\\\\n\" http://127.0.0.1:5173/)",
+      "Bash(curl -s -o /dev/null -w \"public http_code=%{http_code}\\\\n\" -H \"ngrok-skip-browser-warning: true\" https://zendure.ngrok.app/)",
+      "Read(//private/tmp/**)"
+    ]
+  }
+}
