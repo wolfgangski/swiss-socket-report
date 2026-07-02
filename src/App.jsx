@@ -5,7 +5,7 @@ import {
   MagnifyingGlassPlus, Printer, ShieldWarning, Storefront, X
 } from '@phosphor-icons/react';
 
-const A = '/assets/';
+const A = `${import.meta.env.BASE_URL}assets/`;
 
 const sections = [
   ['overview', '研究概览'], ['standards', '标准体系'], ['interviews', '访谈信号'],
