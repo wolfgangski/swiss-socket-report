@@ -3,3 +3,6 @@ dist/
 .npm-cache/
 .DS_Store
 qa-*.png
+.claude/
+.dev-server.log
+.dev-server.pid
