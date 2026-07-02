@@ -8,13 +8,13 @@ import {
 const A = `${import.meta.env.BASE_URL}assets/`;
 
 const sections = [
-  ['overview', '研究概览'], ['standards', '标准体系'], ['interviews', '访谈信号'],
-  ['evidence', '零售证据'], ['implications', '产品含义'], ['limits', '边界与下一步']
+  ['overview', '研究概览'], ['standards', '标准体系'], ['interviews', '访谈记录'],
+  ['evidence', '零售观察'], ['implications', '产品启示'], ['limits', '局限与后续']
 ];
 
 const sockets = [
   { type: 'T12', phase: '单相', current: '10A', voltage: '250V', wire: 'L+N+PE', role: '老式存量接口', note: '有接地，但没有保护圈；不得新装。', group: 'home', img: 'IMG_6402.jpg' },
-  { type: 'T13', phase: '单相', current: '10A', voltage: '250V', wire: 'L+N+PE', role: '家庭基础接口', note: '访谈与排插货架共同指向消费端主流。', group: 'home', img: 'IMG_6409.jpg' },
+  { type: 'T13', phase: '单相', current: '10A', voltage: '250V', wire: 'L+N+PE', role: '家庭基础接口', note: '家庭最常见的标准插座，访谈与零售货架均可印证。', group: 'home', img: 'IMG_6409.jpg' },
   { type: 'T15', phase: '三相', current: '10A', voltage: '250/400V', wire: '3L+N+PE', role: '较低电流三相', note: '五触点三相接口，多用于机器、工作间等专业场景。', group: 'three', img: 'IMG_6400.jpg' },
   { type: 'T23', phase: '单相', current: '16A', voltage: '250V', wire: 'L+N+PE', role: '单相重负载', note: '常与厨房、洗碗机、烤箱等固定电器关联。', group: 'home', img: 'IMG_6348.jpg' },
   { type: 'T25', phase: '三相', current: '16A', voltage: '250/400V', wire: '3L+N+PE', role: '三相设备接口', note: 'Haus（独立或联排住宅）样本中集中在工作间等功能空间。', group: 'three', img: 'IMG_6401.jpg' },
@@ -38,18 +38,18 @@ const interviews = [
 const gallery = [
   { src:'IMG_6395.jpg', title:'CEE → T23/T25 混合配电箱', meta:'CHF 199 · 16A · IP44', cat:'bridge', text:'输入 1×CEE 16A 5P 400V；输出含 2×CEE、2×T25、2×T23，并带 FI/断路保护。' },
   { src:'IMG_6380.jpg', title:'CEE 工业卷线盘', meta:'CHF 259 · 25m · IP55', cat:'cee', text:'红色五针 CEE 三相产品，明确不是 T25。' },
-  { src:'IMG_6389.jpg', title:'CEE 配件货架', meta:'工业移动与固定配电', cat:'cee', text:'CEE 插头、插座、卷盘和壁挂配电构成独立专业生态。' },
+  { src:'IMG_6389.jpg', title:'CEE 配件货架', meta:'工业移动与固定配电', cat:'cee', text:'CEE 插头、插座、卷盘和壁挂配电箱作为独立品类集中陈列。' },
   { src:'IMG_6394.jpg', title:'红/蓝 CEE 接口', meta:'五针三相实物', cat:'cee', text:'红色五针三相与蓝色单相接口在零售端并列。' },
   { src:'IMG_6400.jpg', title:'T25 与 T15 实物对照', meta:'16A / 10A 三相', cat:'tseries', text:'两者都是五触点三相接口，包装标签可直接核验。' },
   { src:'IMG_6406.jpg', title:'瑞士 T 系列并排', meta:'T13 · T15 · T23 · T25', cat:'tseries', text:'孔型差异清楚，适合用于消费者接口识别。' },
   { src:'IMG_6415.jpg', title:'BAUHAUS 插座扫盲说明牌', meta:'型号 · 安装 · 材质 · 组合方式', cat:'tseries', text:'说明牌对比 T13/T23/T15/T25 的电压电流，展示暗装 UP、明装 AP、可更换设计边框及分离式双插座。' },
-  { src:'IMG_6375.jpg', title:'消费级排插货架', meta:'本店观察以 T13 为主', cat:'consumer', text:'一次货架观察不能推出市场空白，但说明大众移动配电仍以 T13 为主。' },
-  { src:'IMG_6410.jpg', title:'T13 排插生态', meta:'消费级移动配电', cat:'consumer', text:'数量、长度、USB 与开关组合丰富，和三相专业配电形成鲜明分层。' },
+  { src:'IMG_6375.jpg', title:'消费级排插货架', meta:'本店观察以 T13 为主', cat:'consumer', text:'本店排插货架产品以 T13 为主，未见三相排插；单一门店观察不足以推断整体市场。' },
+  { src:'IMG_6410.jpg', title:'T13 排插生态', meta:'消费级移动配电', cat:'consumer', text:'款式覆盖不同插位数、线长、USB 与开关组合，均为 T13 单相产品。' },
   { src:'IMG_6349.jpg', title:'T25 IP55 防水明装插座', meta:'现场价约 CHF 99.90', cat:'tseries', text:'零售端可直接购买的 16A/400V 三相防水墙插。' },
   { src:'IMG_6359.jpg', title:'T23 / T25 基础款并列', meta:'T23 CHF 19.95 · T25 CHF 52', cat:'tseries', text:'两种 16A 接口作为标准 SKU 并列陈列，分别服务单相与三相负载。' },
   { src:'IMG_6339.jpg', title:'阳台光伏 + 微逆套装货架全景', meta:'现场标价约 CHF 399', cat:'solar', text:'BAUHAUS 货架实拍：光伏板与微逆变器套装整机陈列，标价约 CHF 399，附带警示标签。' },
   { src:'IMG_6341.jpg', title:'微逆变器交流侧插头特写', meta:'家用圆插头 · 10A 250V', cat:'solar', text:'微逆变器交流输出线缆末端为标准瑞士家用圆插头，标注 10A 250V，并非三相或 CEE 接口。' },
-  { src:'IMG_6381.jpg', title:'Kabeltrommel 卷线盘专区', meta:'CHF 82.95 – 259 · CEE 与消费级并列', cat:'cee', text:'同一卷线盘货架上层为 CEE 工业插头卷盘，下层为家用多位卷盘，专业与消费两条产品线在陈列上直接分层。' },
+  { src:'IMG_6381.jpg', title:'Kabeltrommel 卷线盘专区', meta:'CHF 82.95 – 259 · CEE 与消费级并列', cat:'cee', text:'同一货架上层为 CEE 工业插头卷盘，下层为家用多位卷盘，两类产品分开陈列。' },
   { src:'IMG_6407.jpg', title:'T13 / T23 / T25 暗装插座平铺', meta:'UP Steckdose 系列', text:'三款暗装插座产品并排平铺，包装标签清楚标注 T13、T23、1×T25 型号，可直接核对铭牌文字。', cat:'tseries' },
   { src:'IMG_6416.jpg', title:'BAUHAUS 插座使用与设计边框说明', meta:'正确插拔示意 · 可更换设计边框', cat:'tseries', text:'与另一张说明牌同系列：左侧图示插座正确使用方式，右侧列出多种可更换设计边框颜色及自发光版本。' },
 ];
@@ -98,7 +98,7 @@ function App() {
         <div className="hero-copy">
           <div className="eyebrow"><span></span>实地调研 · 仅使用静态资料</div>
           <h1>瑞士<br/>三相插座<br/>市场调研</h1>
-          <p className="dek">从 T13 家庭基线，到 T15/T25 三相接口，再到 CEE 专业配电：一份基于门店实拍与现场访谈的证据报告。</p>
+          <p className="dek">基于门店实拍与现场访谈，记录瑞士 T 系列插座与 CEE 工业接口在家庭及零售端的实际分布。</p>
           <div className="hero-actions">
             <button className="primary" onClick={() => jump('standards')}>开始阅读 <ArrowDown/></button>
             <button className="secondary" onClick={() => window.print()}><Printer/> 打印报告</button>
@@ -119,7 +119,7 @@ function App() {
 
       <section className="thesis-band">
         <div className="section-no">00 / 核心判断</div>
-        <p>瑞士家里最常见的是 <b>T13</b>；洗碗机、烤箱这类大功率电器用的是 <b>T23</b>；真正的三相接口是 <b>T15 / T25</b>，大多藏在车库、地下室或工作间。想落地产品，应该先盯住 Haus（独立/联排住宅）的工作间，同时兼顾 CEE 和 T25 两种接口——但现在的样本还太小，说不出全瑞士到底有多少家庭真的装了三相插座。</p>
+        <p>瑞士家庭最常见的插座是 <b>T13</b>；洗碗机、烤箱等大功率电器使用 <b>T23</b>；三相接口为 <b>T15 / T25</b>，多位于车库、地下室或工作间。产品应优先关注 Haus（独立/联排住宅）的工作间场景，并同时考虑 CEE 与 T25 两种接口。当前样本量不足以估计三相插座在全瑞士家庭中的比例。</p>
       </section>
 
       <div className="term-strip" aria-label="住宅类型术语解释">
@@ -128,7 +128,7 @@ function App() {
       </div>
 
       <section id="standards" className="section content-section">
-        <SectionHead no="01" title="先把标准说清楚" subtitle="STANDARD SYSTEM"/>
+        <SectionHead no="01" title="瑞士插座标准体系" subtitle="STANDARD SYSTEM"/>
         <div className="section-intro">
           <p>瑞士家用与类似用途插座采用 SN 441011 标准，家庭最常见的是 10A 单相 <b>T13</b>；<b>T12</b> 有保护接地但没有保护圈，已不允许新装；<b>T23</b> 是 16A 单相接口，常见于厨房洗碗机、烤箱等重负载电器；<b>T15</b> 是 10A 三相接口，<b>T25</b> 是 16A 三相接口。</p>
           <div className="filter-row" role="group" aria-label="筛选插座类型">
@@ -155,7 +155,7 @@ function App() {
       </section>
 
       <section id="interviews" className="section content-section pale">
-        <SectionHead no="02" title="访谈给出的是信号，不是比例" subtitle="INTERVIEW SIGNALS"/>
+        <SectionHead no="02" title="访谈记录与初步观察" subtitle="INTERVIEWS"/>
         <div className="signal-grid">
           <div className="big-signal"><HouseLine/><strong>3 / 3</strong><h3>Haus 受访组均自报有 T25</h3><p>样本仅 3 组，且多为富裕业主；另有一位 Haus 居民因 4.5kW 三相桑拿机产生 T25 升级需求。</p></div>
           <div><Buildings/><strong>3</strong><h3>组提及 T23 与厨房/新公寓</h3><p>一位建筑工人凭施工经验判断新公寓大多会装 T23，这只是他的个人推测，尚未对照法规或图纸验证；另一位受访者提到，家里其实可能有 T23，只是插座被厨房电器挡住，自己一直没注意到。</p></div>
@@ -163,7 +163,7 @@ function App() {
         </div>
         <article className="electrician-feature">
           <div className="electrician-label"><Lightning/><span>专业访谈 / 电工</span></div>
-          <div><h3>真正昂贵的可能不是插座，而是现场施工。</h3><p>电工认为，T25 插座本体安装以及从配电箱引出线路未必困难；实际报价主要受现场条件影响。如果需要穿管、长距离拉线，并新增 RCBO，成本会迅速提高。他提到 RCBO 单项约为 <b>CHF 180</b>。这意味着产品进入家庭前，应先判断配电箱位置、可用管路、线缆距离和保护器件，而不能只看墙上是否有插座。</p></div>
+          <div><h3>升级 T25 的主要成本在现场施工，而非插座本体。</h3><p>电工认为，T25 插座本体安装以及从配电箱引出线路未必困难；实际报价主要受现场条件影响。如果需要穿管、长距离拉线，并新增 RCBO，成本会明显提高，其中 RCBO 单项约为 <b>CHF 180</b>。因此在评估家庭安装条件时，除墙上插座外，还需确认配电箱位置、可用管路、线缆距离和保护器件。</p></div>
           <div className="electrician-points"><span><b>Wohnung</b>日常主要为 T13</span><span><b>T23</b>可能出现在地下室公用洗衣房</span><span><b>T25</b>较少见，但桑拿等三相设备会创造升级需求</span></div>
         </article>
         <article className="tester-feature">
@@ -183,19 +183,19 @@ function App() {
       </section>
 
       <section id="evidence" className="section content-section dark">
-        <SectionHead no="03" title="货架给出的是证据，不是巧合" subtitle="RETAIL EVIDENCE" light/>
+        <SectionHead no="03" title="零售端实地观察" subtitle="RETAIL OBSERVATIONS" light/>
         <div className="bridge-feature">
-          <div className="bridge-copy"><span className="red-label">本批最关键新证据</span><h2>不是一个廉价转接头，<br/>而是一套受保护的配电。</h2><p>CHF 199 的壁挂配电箱将 CEE 16A 5P 400V 输入，转换为 CEE、T25 和 T23 多路输出，并集成 FI 与断路保护。它让“CEE 转 T23”从单个采购访谈，升级为可见的零售需求。</p>
+          <div className="bridge-copy"><span className="red-label">关键零售发现</span><h2>CEE → T23/T25<br/>受保护配电箱，CHF 199。</h2><p>该壁挂配电箱以 CEE 16A 5P 400V 为输入，提供 CEE、T25 和 T23 多路输出，并集成 FI 与断路保护。零售端已有此类现成产品，说明 CEE 与 T 系列之间的转换是实际存在的需求场景。</p>
             <ul><li><CheckCircle/>2× CEE 16A 5P 400V</li><li><CheckCircle/>2× T25 16A 5P 400V</li><li><CheckCircle/>2× T23 16A 3P 230V</li></ul></div>
           <button className="image-button bridge-image" onClick={()=>setLightbox(gallery[0])}><img src={`${A}IMG_6395.jpg`} alt="CEE 与瑞士插座混合配电箱"/><MagnifyingGlassPlus className="zoom-icon"/></button>
         </div>
         <article className="purchase-case">
           <div className="purchase-metric"><Storefront/><span>真实采购案例</span><strong>&gt; CHF 1,000</strong><small>电工给出的显微镜电路改造报价</small></div>
-          <div className="purchase-story"><h2>一台 T23 显微镜，遇到只有 CEE 16A 的公司现场。</h2><p>采购人员在 BAUHAUS 寻找 CEE 转 T23 方案，但店员对接口和解决方案并不熟悉，只建议继续找电工。采购方已经询价，安装显微镜相关的电路改造费用超过 CHF 1,000。店员未能给出方案后，笔者当场建议了 CHF 199 的混合配电箱，采购方最终照此购买：以 CEE 16A 5P 400V 输入，提供 T23、T25 与 CEE 输出，并集成 FI 与断路保护。</p><div className="purchase-flow"><span>显微镜<br/><b>T23</b></span><ArrowRight/><span>公司现场<br/><b>CEE 16A</b></span><ArrowRight/><span>电工改造<br/><b>&gt; CHF 1,000</b></span><ArrowRight/><span>笔者建议<br/><b>CHF 199</b></span></div></div>
+          <div className="purchase-story"><h2>采购案例：T23 接口显微镜与仅有 CEE 16A 插座的现场。</h2><p>采购人员在 BAUHAUS 寻找 CEE 转 T23 方案，但店员对接口和解决方案并不熟悉，只建议继续找电工。采购方已经询价，安装显微镜相关的电路改造费用超过 CHF 1,000。店员未能给出方案后，笔者当场建议了 CHF 199 的混合配电箱，采购方最终照此购买：以 CEE 16A 5P 400V 输入，提供 T23、T25 与 CEE 输出，并集成 FI 与断路保护。</p><div className="purchase-flow"><span>显微镜<br/><b>T23</b></span><ArrowRight/><span>公司现场<br/><b>CEE 16A</b></span><ArrowRight/><span>电工改造<br/><b>&gt; CHF 1,000</b></span><ArrowRight/><span>笔者建议<br/><b>CHF 199</b></span></div></div>
         </article>
         <div className="education-feature">
           <button className="image-button education-image" onClick={()=>setLightbox(gallery.find(g=>g.src==='IMG_6415.jpg'))}><img src={`${A}IMG_6415.jpg`} alt="BAUHAUS 插座扫盲说明牌"/><MagnifyingGlassPlus className="zoom-icon"/></button>
-          <div className="education-copy"><span className="red-label">BAUHAUS 门店知识说明</span><h2>一张牌解释四种型号、两种安装方式。</h2>
+          <div className="education-copy"><span className="red-label">BAUHAUS 门店知识说明</span><h2>说明牌内容：型号、安装方式与配件体系。</h2>
             <dl>
               <div><dt>型号</dt><dd>T13 = 10A/230V；T23 = 16A/230V；T15 = 10A/400V；T25 = 16A/400V。</dd></div>
               <div><dt>安装</dt><dd>UP（Unterputz）为暗装；AP（Aufputz）为明装。暗装器件可配合明装外壳组成完整的 AP 产品。</dd></div>
@@ -205,7 +205,7 @@ function App() {
             </dl>
           </div>
         </div>
-        <div className="gallery-toolbar"><h3>证据档案</h3><div className="filter-row dark-filter"><Funnel/>{[['all','全部'],['bridge','转换'],['cee','CEE'],['tseries','T 系列'],['consumer','消费排插'],['solar','光伏套装']].map(([k,v])=><button key={k} className={galleryFilter===k?'selected':''} onClick={()=>setGalleryFilter(k)}>{v}</button>)}</div></div>
+        <div className="gallery-toolbar"><h3>图片资料</h3><div className="filter-row dark-filter"><Funnel/>{[['all','全部'],['bridge','转换'],['cee','CEE'],['tseries','T 系列'],['consumer','消费排插'],['solar','光伏套装']].map(([k,v])=><button key={k} className={galleryFilter===k?'selected':''} onClick={()=>setGalleryFilter(k)}>{v}</button>)}</div></div>
         <div className="gallery-grid">
           {visibleGallery.map((g,i)=><button className="gallery-card" key={g.src} onClick={()=>setLightbox(g)}>
             <div><img src={`${A}${g.src}`} alt={g.title}/><span>{String(i+1).padStart(2,'0')}</span><MagnifyingGlassPlus/></div><h3>{g.title}</h3><b>{g.meta}</b><p>{g.text}</p>
@@ -215,14 +215,14 @@ function App() {
       </section>
 
       <section id="implications" className="section content-section">
-        <SectionHead no="04" title="产品机会在接口之后" subtitle="PRODUCT IMPLICATIONS"/>
+        <SectionHead no="04" title="对产品定义的启示" subtitle="PRODUCT IMPLICATIONS"/>
         <div className="opportunity-grid">
           <article className="priority"><span>优先验证</span><HouseLine/><h3>Haus（独立/联排住宅）的工作间与车库</h3><p>比 Wohnung（公寓）更可能同时满足三相接口、可达空间和设备使用场景。</p><strong>目标场景 01</strong></article>
-          <article><span>接口策略</span><Lightning/><h3>CEE 16A 5P + T15 + T25</h3><p>不只押注单一接口；优先评估双接口或经认证的受保护适配模块。</p><strong>目标场景 02</strong></article>
-          <article><span>销售流程</span><Camera/><h3>用照片确认，而不是口头询问</h3><p>让用户拍摄厨房后方、车库、地下室和工作间，降低误认与遮挡偏差。</p><strong>目标场景 03</strong></article>
+          <article><span>接口策略</span><Lightning/><h3>CEE 16A 5P + T15 + T25</h3><p>避免依赖单一接口；优先评估双接口方案或经认证的受保护适配模块。</p><strong>目标场景 02</strong></article>
+          <article><span>销售流程</span><Camera/><h3>以照片核验插座配置</h3><p>让用户拍摄厨房后方、车库、地下室和工作间，降低口头询问带来的误认与遮挡偏差。</p><strong>目标场景 03</strong></article>
         </div>
         <div className="compliance-band">
-          <ShieldWarning/><div><span>合规边界</span><h2>“有三相插座” ≠ “储能可以即插即用”</h2><p>物理接口只回答能否连接，不回答并网、双向功率流、防孤岛、RCD、过流保护和安装资质。ESTI 的公开说明对自由插接的 Plug-&-Play PV 设有 600W 等条件；三相家庭储能通常远高于这一量级，不能直接沿用“即插即用”承诺。</p></div>
+          <ShieldWarning/><div><span>合规边界</span><h2>配备三相插座不等于储能可以即插即用</h2><p>物理接口只回答能否连接，不回答并网、双向功率流、防孤岛、RCD、过流保护和安装资质。ESTI 的公开说明对自由插接的 Plug-&-Play PV 设有 600W 等条件；三相家庭储能通常远高于这一量级，不能直接沿用“即插即用”承诺。</p></div>
         </div>
         <div className="solar-observation">
           <div><span>零售现场记录</span><h2>BAUHAUS 已销售约 CHF 399 的阳台光伏 + 微逆变器套装。</h2></div>
@@ -241,14 +241,14 @@ function App() {
       </section>
 
       <section id="limits" className="section content-section limits">
-        <SectionHead no="05" title="下一轮要把信号变成证据" subtitle="LIMITS & NEXT STEPS"/>
+        <SectionHead no="05" title="调研局限与后续计划" subtitle="LIMITS & NEXT STEPS"/>
         <div className="limits-grid">
           <div><span>01</span><h3>照片核验</h3><p>拍摄厨房固定电器后方、洗衣房、地下室、车库与 Werkstatt，并记录住宅年代。</p></div>
           <div><span>02</span><h3>分层 Haus（独立/联排住宅）样本</h3><p>按独栋/联排、建成年代、是否有工作间或车库分层，再讨论比例。</p></div>
           <div><span>03</span><h3>专业渠道访谈</h3><p>访问电工、物业、厨房安装商，核验 T23/T25 的常见回路与改造成本。</p></div>
           <div><span>04</span><h3>转换需求</h3><p>围绕 CEE→T23/T25 设备验证负载、计量、相序、漏保与功率限制。</p></div>
           <div><span>05</span><h3>建立合规清单</h3><p>核对 NIV/NIN 2025、储能逆变器、防孤岛、申报和双向功率要求。</p></div>
-          <div><span>06</span><h3>分开测量兴趣</h3><p>阳台光伏兴趣与插座拥有是两个变量，不应相互替代。</p></div>
+          <div><span>06</span><h3>分别测量两个变量</h3><p>阳台光伏的购买意愿与三相插座的拥有情况应分别测量，不能互相推断。</p></div>
         </div>
         <div className="sources">
           <h3>官方来源</h3>
@@ -263,7 +263,7 @@ function App() {
 
     {lightbox && <div className="lightbox" role="dialog" aria-modal="true" aria-label="图片详情" onClick={()=>setLightbox(null)}>
       <button className="lightbox-close" onClick={()=>setLightbox(null)} aria-label="关闭"><X/></button>
-      <div className="lightbox-inner" onClick={e=>e.stopPropagation()}><img src={`${A}${lightbox.src}`} alt={lightbox.title}/><div><span>FIELD EVIDENCE</span><h2>{lightbox.title}</h2><b>{lightbox.meta}</b><p>{lightbox.text}</p></div></div>
+      <div className="lightbox-inner" onClick={e=>e.stopPropagation()}><img src={`${A}${lightbox.src}`} alt={lightbox.title}/><div><span>FIELD PHOTO</span><h2>{lightbox.title}</h2><b>{lightbox.meta}</b><p>{lightbox.text}</p></div></div>
     </div>}
   </div>;
 }
